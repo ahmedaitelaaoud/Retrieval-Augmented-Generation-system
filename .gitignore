@@ -1,0 +1,38 @@
+# Generated/scratch data, subject docs, helper files, and evaluator binaries
+/data/processed/
+/data/output/
+/data/raw/.venv/
+/en.subject.pdf
+/subject.md
+/tutorial.py
+/AGENTS.md
+/docs/flowchart.md
+/moulinette
+/moulinette-*
+
+# Python build and cache artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Tool caches and coverage
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# OS and IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
