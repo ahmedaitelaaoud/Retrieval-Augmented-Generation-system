@@ -1,21 +1,39 @@
+PYTHON := uv run python
+MAIN   := -m src
+
+# CLI command and options: make run ARGS="index --max_chunk_size 2000"
+ARGS ?=
+
+# data/ holds the vLLM sources to index, not project code
+FLAKE8 := uv run flake8 . --extend-exclude=.venv,data
+MYPY   := uv run mypy . --exclude '^(\.venv|data)/'
+
+MYPY_FLAGS := --warn-return-any \
+              --warn-unused-ignores \
+              --ignore-missing-imports \
+              --disallow-untyped-defs \
+              --check-untyped-defs
+
 .PHONY: install run debug clean lint lint-strict
 
 install:
 	uv sync
 
 run:
-	uv run python -m src
+	$(PYTHON) $(MAIN) $(ARGS)
 
 debug:
-	uv run python -m pdb -m src
+	$(PYTHON) -m pdb $(MAIN) $(ARGS)
 
 clean:
-	python -c "import shutil; [shutil.rmtree(p, ignore_errors=True) for p in ('.mypy_cache', '.pytest_cache', '.ruff_cache')]"
+	find . \( -path ./.git -o -path ./.venv -o -path ./data \) -prune \
+		-o -type d -name __pycache__ -prune -exec rm -rf {} +
+	rm -rf .mypy_cache .pytest_cache
 
 lint:
-	uv run flake8 .
-	uv run mypy . --warn-return-any --warn-unused-ignores --ignore-missing-imports --disallow-untyped-defs --check-untyped-defs
+	$(FLAKE8)
+	$(MYPY) $(MYPY_FLAGS)
 
 lint-strict:
-	uv run flake8 .
-	uv run mypy . --strict
+	$(FLAKE8)
+	$(MYPY) --strict
